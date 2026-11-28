@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  orders.html — หน้าจัดการออเดอร์สำหรับเจ้าของร้าน
+  ลูกค้ากดสั่งซื้อหน้า index.html แล้วออเดอร์จะมาที่นี่
+  ดูคู่มือ README-คู่มือโปรเจกต์.md ก่อนใช้งานจริง
+============================================================ -->
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จัดการออเดอร์ · แฮปปี้เบบี้ช็อป</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F7A8C'/%3E%3Cpath d='M11.5 8l-3.8 2.7 2.3 3.7L9.8 24h12.4l-.2-9.6 2.3-3.7L20.5 8c-.8 1.4-2.3 2.2-4.5 2.2S12.3 9.4 11.5 8z' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M11.5 8l-3.8 2.7 2.3 3.7L9.8 24h12.4l-.2-9.6 2.3-3.7L20.5 8c-.8 1.4-2.3 2.2-4.5 2.2S12.3 9.4 11.5 8z"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>แฮปปี้เบบี้ช็อป</strong>
+        <small>หน้าจัดการออเดอร์</small>
+      </span>
+    </a>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="index.html">← กลับหน้าร้าน</a>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1>จัดการออเดอร์ลูกค้า</h1>
+        <p>รายการที่ลูกค้ากดสั่งซื้อจากหน้าร้านจะแสดงที่นี่ (ข้อมูลเก็บในเบราว์เซอร์เครื่องนี้เพื่อฝึกพัฒนา)</p>
+      </div>
+    </div>
+
+    <!-- สรุปภาพรวม 4 การ์ด -->
+    <div class="stat-grid">
+      <div class="stat-card"><div class="num" id="statTotal">0</div><div class="lbl">ออเดอร์ทั้งหมด (ชิ้นรายการ)</div></div>
+      <div class="stat-card"><div class="num" id="statWaiting">0</div><div class="lbl">รอชำระเงิน</div></div>
+      <div class="stat-card"><div class="num" id="statShipped">0</div><div class="lbl">จัดส่งแล้ว</div></div>
+      <div class="stat-card"><div class="num" id="statRevenue">฿0</div><div class="lbl">มูลค่ารวม (ไม่นับยกเลิก)</div></div>
+    </div>
+
+    <!-- ตารางออเดอร์ -->
+    <div class="table-card">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th>หมายเลข / เวลา</th>
+            <th>รายการสินค้า</th>
+            <th>ยอดรวม</th>
+            <th>สถานะ</th>
+            <th>จัดการ</th>
+          </tr>
+        </thead>
+        <tbody id="orderBody"><!-- แสดงผลด้วย js/orders.js --></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/data.js"></script>
+<script src="js/orders.js"></script>
+</body>
+</html>
