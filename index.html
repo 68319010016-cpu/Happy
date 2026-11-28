@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<!-- ============================================================
+  แฮปปี้เบบี้ช็อป — หน้าหลัก (ลูกค้า)
+  โครงสร้างไฟล์โปรเจกต์:
+    index.html        หน้านี้
+    orders.html       หน้าจัดการออเดอร์ (เจ้าของร้าน)
+    css/style.css     สไตล์ทั้งหมด
+    js/data.js        ข้อมูลร้านและสินค้า
+    js/main.js        ตรรกะหน้าหลัก (ตะกร้า ค้นหา ส่งออเดอร์)
+    assets/           รูปภาพสินค้าและภาพปก
+============================================================ -->
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>แฮปปี้เบบี้ช็อป · เสื้อผ้าเด็กออนไลน์ ผ้าฝ้ายนุ่ม ไซซ์ 0–6 ปี</title>
+  <meta name="description" content="ร้านขายเสื้อผ้าเด็กออนไลน์ แฮปปี้เบบี้ช็อป เสื้อผ้าเด็กผ้าฝ้ายนุ่ม ไซซ์ครบตามช่วงวัย ส่งทั่วไทย">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231F7A8C'/%3E%3Cpath d='M11.5 8l-3.8 2.7 2.3 3.7L9.8 24h12.4l-.2-9.6 2.3-3.7L20.5 8c-.8 1.4-2.3 2.2-4.5 2.2S12.3 9.4 11.5 8z' fill='none' stroke='%23FFFFFF' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===================== แถบเมนู ===================== -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M11.5 8l-3.8 2.7 2.3 3.7L9.8 24h12.4l-.2-9.6 2.3-3.7L20.5 8c-.8 1.4-2.3 2.2-4.5 2.2S12.3 9.4 11.5 8z"/>
+          <path d="M13.5 24v-3.5M18.5 24v-3.5"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <strong>แฮปปี้เบบี้ช็อป</strong>
+        <small>HAPPY BABY SHOP</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" id="mainNav">
+      <a href="#home">หน้าแรก</a>
+      <a href="#products">สินค้า</a>
+      <a href="#howto">วิธีสั่งซื้อ</a>
+      <a href="#contact">ติดต่อ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="cart-btn" id="openCart" aria-label="เปิดตะกร้าสินค้า">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 7h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7z"/>
+          <path d="M9 10V6a3 3 0 0 1 6 0v4"/>
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-label="เปิดเมนู">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ===================== Hero ===================== -->
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="pill">เสื้อผ้าเด็กอายุ 0–6 ปี · ผ้าฝ้ายนุ่ม ระบายอากาศดี</span>
+        <h1>แต่งตัวน่ารักให้ลูกน้อย<br>ทุกวันสบายตัวทุกชิ้น</h1>
+        <p class="hero-sub">เสื้อผ้าเด็กคุณภาพดี ไซซ์ครบตามช่วงวัย ผ้านุ่มไม่ระคายเคือง ล้างซักบ่อยไม่ย้วย ส่งตรงถึงบ้านทั่วไทย</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#products">เลือกซื้อสินค้า</a>
+          <a class="btn btn-ghost" href="#howto">ดูวิธีสั่งซื้อ</a>
+        </div>
+        <ul class="hero-points">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-7 6-10z"/></svg>
+            ผ้าฝ้ายนุ่มปลอดภัย
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
+            ไซซ์ครบ 0–6 ปี
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+            ส่งทุกวันจันทร์–เสาร์
+          </li>
+        </ul>
+      </div>
+      <div class="hero-media">
+        <div class="hero-frame">
+          <img src="assets/hero.jpg" alt="ห้องนอนเด็กพร้อมชุดเสื้อผ้าเด็กน่ารัก ๆ จากแฮปปี้เบบี้ช็อป">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== สินค้า + ค้นหา/กรอง/เรียงราคา ===================== -->
+  <section class="section" id="products">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>สินค้าแนะนำ</h2>
+        <p>เลือกไซซ์ก่อนกดหยิบลงตะกร้า ค้นหาชื่อสินค้าหรือกรองตามหมวดหมู่ได้ ราคานี้เป็นข้อมูลตัวอย่าง</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="toolbar-fields">
+          <input type="search" class="input-text" id="searchInput" placeholder="ค้นหาสินค้า เช่น เดรส, เสื้อยืด, กางเกง">
+          <select class="select" id="sortSelect">
+            <option value="popular">เรียง: สินค้าแนะนำ</option>
+            <option value="price-asc">ราคา: ต่ำ → สูง</option>
+            <option value="price-desc">ราคา: สูง → ต่ำ</option>
+            <option value="name-asc">ชื่อสินค้า: ก – ฮ</option>
+          </select>
+        </div>
+        <div class="chips" id="filterChips"><!-- ปุ่มหมวดหมู่สร้างจาก js/data.js --></div>
+      </div>
+
+      <div class="product-grid" id="productGrid"><!-- การ์ดสินค้าสร้างจาก js/main.js --></div>
+    </div>
+  </section>
+
+  <!-- ===================== วิธีสั่งซื้อ ===================== -->
+  <section class="section section-tint" id="howto">
+    <div class="wrap">
+      <header class="section-head">
+        <h2>วิธีสั่งซื้อ 4 ขั้นตอน</h2>
+        <p>ร้านเริ่มต้นใช้การสั่งซื้อผ่านแชท LINE ระบบจะบันทึกออเดอร์ให้เจ้าของร้านดูในหน้าจัดการได้ทันที</p>
+      </header>
+      <ol class="steps">
+        <li><span class="step-num">1</span><h3>เลือกสินค้าและไซซ์</h3><p>เลือกชิ้นที่ชอบ ระบุไซซ์ แล้วกดปุ่มหยิบลงตะกร้า</p></li>
+        <li><span class="step-num">2</span><h3>ส่งรายการสั่งซื้อ</h3><p>กดปุ่มสั่งซื้อผ่าน LINE ระบบบันทึกออเดอร์และคัดลอกรายการให้อัตโนมัติ</p></li>
+        <li><span class="step-num">3</span><h3>ชำระเงิน</h3><p>โอนเงินด้วยพร้อมเพย์หรือธนาคาร หรือเลือกเก็บเงินปลายทาง</p></li>
+        <li><span class="step-num">4</span><h3>แพ็คและจัดส่ง</h3><p>เจ้าของร้านเช็กออเดอร์ในหน้าจัดการ เปลี่ยนสถานะ และแจ้งเลขพัสดุ</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== จุดเด่นร้าน ===================== -->
+  <section class="trust">
+    <div class="wrap trust-grid">
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+        <div><strong>ส่งฟรีเมื่อครบ ฿500</strong><span>ส่งทั่วประเทศไทย</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <div><strong>เปลี่ยนไซซ์ได้ใน 7 วัน</strong><span>สินค้าสภาพไม่ผ่านการใช้</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3 3 6 6.5 6 10a6 6 0 0 1-12 0c0-3.5 3-7 6-10z"/></svg>
+        <div><strong>ผ้าฝ้ายนุ่มระบายอากาศ</strong><span>ไม่ระคายเคืองผิวเด็ก</span></div>
+      </div>
+      <div class="trust-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z"/></svg>
+        <div><strong>แนะนำไซซ์ฟรีในแชท</strong><span>ทักถามได้ทุกวัน</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ติดต่อ ===================== -->
+  <section class="section" id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-copy">
+        <h2>พูดคุยกับร้านได้เลย</h2>
+        <p>ตอบแชททุกวัน ช่วยเลือกไซซ์ ตอบคำถามเรื่องผ้าและสต็อกสินค้าได้ตลอดเวลาทำการ</p>
+        <ul class="contact-list">
+          <li data-bind="lineId">LINE: @happybabyshop</li>
+          <li data-bind="phone">โทร: 08X-XXX-XXXX</li>
+          <li data-bind="hours">เวลาทำการ: ทุกวัน 09.00–20.00 น.</li>
+        </ul>
+      </div>
+      <div class="contact-cards">
+        <a class="contact-card" id="lineCard" data-bind-href="lineUrl" href="#" target="_blank" rel="noopener">
+          <svg class="ic-green" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 5.8 2 10.5c0 2.7 1.5 5.1 3.9 6.7-.2.8-.7 2-.8 2.4 0 0-.1.3.2.3.2 0 2.3-1.4 3.2-2 .9.2 1.9.3 2.8.3 5.5 0 10-3.8 10-8.5S17.5 2 12 2z"/></svg>
+          <div><strong>LINE OA</strong><span>แชทสั่งซื้อและเช็กสต็อก</span></div>
+        </a>
+        <a class="contact-card" data-bind-href="facebookUrl" href="#">
+          <svg class="ic-blue" viewBox="0 0 24 24" fill="currentColor"><path d="M14 8.5V6.8c0-.8.5-1 1-1h2V3h-2.5C11.9 3 11 4.4 11 6.3v2.2H9V12h2v9h3v-9h2.3l.5-3.5H14z"/></svg>
+          <div><strong>Facebook Page</strong><span>ติดตามสินค้าใหม่และโปรโมชัน</span></div>
+        </a>
+        <a class="contact-card" data-bind="phoneLabel" href="#">
+          <svg class="ic-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+          <div><strong>โทรศัพท์</strong><span data-bind="phone">สอบถามด่วน 08X-XXX-XXXX</span></div>
+        </a>
+        <a class="contact-card" href="#">
+          <svg class="ic-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><strong>ที่อยู่ร้าน</strong><span>นัดรับสินค้าหน้าร้านได้ตามตกลง</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ===================== ท้ายเว็บ ===================== -->
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand" href="#home" style="margin-bottom:14px;">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" width="26" height="26"><path d="M11.5 8l-3.8 2.7 2.3 3.7L9.8 24h12.4l-.2-9.6 2.3-3.7L20.5 8c-.8 1.4-2.3 2.2-4.5 2.2S12.3 9.4 11.5 8z"/></svg></span>
+        <span class="brand-text"><strong style="color:#fff;">แฮปปี้เบบี้ช็อป</strong><small>HAPPY BABY SHOP</small></span>
+      </a>
+      <p>ร้านเสื้อผ้าเด็กออนไลน์ เริ่มต้นด้วยโปรเจกต์ HTML/CSS/JavaScript ฝึกสร้างเว็บขายของด้วยตัวเอง</p>
+    </div>
+    <div>
+      <h4>ลิงก์ด่วน</h4>
+      <a href="#products">สินค้าแนะนำ</a>
+      <a href="#howto">วิธีสั่งซื้อ</a>
+      <a href="#contact">ช่องทางติดต่อ</a>
+    </div>
+    <div>
+      <h4>สำหรับเจ้าของร้าน</h4>
+      <a class="owner-link" href="orders.html">เปิดหน้าจัดการออเดอร์</a>
+      <p data-bind="lineId">LINE: @happybabyshop</p>
+      <p data-bind="hours">ทุกวัน 09.00–20.00 น.</p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2026 แฮปปี้เบบี้ช็อป · โปรเจกต์เว็บขายเสื้อผ้าเด็ก (สินค้า ราคา และข้อมูลติดต่อเป็นข้อมูลตัวอย่างสำหรับพัฒนาโปรเจกต์)</p>
+  </div>
+</footer>
+
+<!-- ===================== ตะกร้าสินค้า ===================== -->
+<div class="overlay" id="overlay"></div>
+<aside class="cart-drawer" id="cartDrawer" aria-label="ตะกร้าสินค้า">
+  <div class="cart-head">
+    <h3>ตะกร้าสินค้า</h3>
+    <button class="icon-btn" id="closeCart" aria-label="ปิดตะกร้าสินค้า">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" width="22" height="22"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="cart-progress" id="shipProgress"></div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>รวมทั้งหมด</span><strong id="cartTotal">฿0</strong></div>
+    <p class="cart-note">ยังไม่รวมค่าจัดส่ง · ส่งฟรีเมื่อสั่งครบ ฿500</p>
+    <button class="btn btn-primary btn-block" id="copyOrder">คัดลอกรายการสั่งซื้อ</button>
+    <button class="btn btn-green btn-block" id="lineOrder">สั่งซื้อผ่าน LINE</button>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<!-- ลำดับสำคัญ: data.js ต้องโหลดก่อน main.js -->
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
